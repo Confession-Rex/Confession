@@ -2,303 +2,222 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Confession Rex</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CONFESSION.REX</title>
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
-body {
-    background: #09090d;
-    color: #ffffff;
-    font-family: Arial, sans-serif;
-    min-height: 100vh;
-}
-
-.container {
-    width: 100%;
-    max-width: 650px;
-    margin: auto;
-    padding: 25px 18px;
-}
-
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-bottom: 20px;
-    border-bottom: 1px solid #292933;
-}
-
-.logo {
-    font-size: 18px;
-    font-weight: bold;
-    letter-spacing: 2px;
-}
-
-.logo span {
-    color: #c34d62;
-}
-
-.hero {
-    text-align: center;
-    padding: 65px 10px 40px;
-}
-
-.hero h1 {
-    font-family: Georgia, serif;
-    font-size: 43px;
-    line-height: 1.2;
-    font-weight: normal;
-}
-
-.hero p {
-    color: #9999a5;
-    font-size: 14px;
-    line-height: 1.7;
-    margin-top: 18px;
-}
-
-.form-box {
-    background: #15151d;
-    border: 1px solid #30303b;
-    border-radius: 16px;
-    padding: 25px;
-}
-
-.form-box h2 {
-    font-size: 22px;
-    margin-bottom: 10px;
-}
-
-.form-box p {
-    color: #9999a5;
-    font-size: 12px;
-}
-
-label {
-    display: block;
-    font-size: 13px;
-    margin: 22px 0 10px;
-}
-
-select,
-textarea {
-    width: 100%;
-    padding: 14px;
-    background: #0b0b11;
-    border: 1px solid #343440;
-    border-radius: 10px;
-    color: white;
-    font-size: 14px;
-    outline: none;
-}
-
-textarea {
-    height: 160px;
-    resize: vertical;
-    line-height: 1.6;
-}
-
-select:focus,
-textarea:focus {
-    border-color: #c34d62;
-}
-
-.counter {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 10px;
-    color: #9999a5;
-    font-size: 11px;
-}
-
-button {
-    width: 100%;
-    padding: 16px;
-    margin-top: 22px;
-    background: #a52e45;
-    border: none;
-    border-radius: 10px;
-    color: white;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-button:disabled {
-    opacity: 0.5;
-}
-
-#message {
-    margin-top: 15px;
-    font-size: 13px;
-    line-height: 1.5;
-}
-
-footer {
-    text-align: center;
-    padding: 35px 10px;
-    color: #777482;
-    font-size: 11px;
-}
-
-@media(max-width:480px) {
-    .hero h1 {
-        font-size: 36px;
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
     }
 
-    .form-box {
-        padding: 20px;
+    body {
+      min-height: 100vh;
+      background: #090909;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
     }
-}
-</style>
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      background: #111;
+      border: 1px solid #292929;
+      border-radius: 18px;
+      padding: 30px 24px;
+      box-shadow: 0 15px 50px #000;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 29px;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #999;
+      font-size: 14px;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 10px;
+      color: #ddd;
+      font-size: 14px;
+    }
+
+    select, textarea {
+      width: 100%;
+      background: #1b1b1b;
+      border: 1px solid #333;
+      border-radius: 9px;
+      padding: 14px;
+      color: white;
+      outline: none;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    select:focus, textarea:focus {
+      border-color: #a32135;
+    }
+
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      background: #9d1d32;
+      border: none;
+      border-radius: 9px;
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #bd2942;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    #status {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .footer {
+      text-align: center;
+      color: #666;
+      font-size: 12px;
+      margin-top: 25px;
+    }
+  </style>
 </head>
 
 <body>
 
-<div class="container">
+  <main class="container">
 
-<header>
-    <div class="logo">
-        CONFESSION REX
-    </div>
-</header>
+    <h1>Confess with Confession Rex</h1>
 
-<section class="hero">
-
-    <h1>Confess with<br>Confession Rex</h1>
-
-    <p>
-        Share your feelings, secrets
-        and untold thoughts anonymously.
+    <p class="subtitle">
+      Your identity stays private. Share what you cannot say aloud.
     </p>
-
-</section>
-
-<section class="form-box">
-
-    <h2>Write Your Confession</h2>
-
-    <p>Your identity stays private.</p>
 
     <form id="confessionForm">
 
-        <label>Select Category</label>
+      <label for="category">Confession Category</label>
 
-        <select id="category">
-            <option>Secret</option>
-            <option>Love</option>
-            <option>Heartbreak</option>
-            <option>Friendship</option>
-            <option>Regret</option>
-            <option>Other</option>
-        </select>
+      <select id="category" required>
+        <option value="">Select a category</option>
+        <option value="Love">Love</option>
+        <option value="Crush">Crush</option>
+        <option value="Friendship">Friendship</option>
+        <option value="Secret">Secret</option>
+        <option value="Regret">Regret</option>
+        <option value="Other">Other</option>
+      </select>
 
-        <label>Your Confession</label>
+      <label for="body">Your Confession</label>
 
-        <textarea
-            id="confession"
-            maxlength="700"
-            placeholder="Write your confession here..."
-            required
-        ></textarea>
+      <textarea
+        id="body"
+        placeholder="Write your confession here..."
+        maxlength="3000"
+        required
+      ></textarea>
 
-        <div class="counter">
-            <span>Anonymous submission</span>
-            <span id="count">0/700</span>
-        </div>
+      <button type="submit" id="submitBtn">
+        Submit Confession
+      </button>
 
-        <button type="submit" id="submitBtn">
-            SUBMIT CONFESSION
-        </button>
-
-        <div id="message"></div>
+      <p id="status" role="status" aria-live="polite"></p>
 
     </form>
 
-</section>
+    <p class="footer">
+      CONFESSION.REX • Speak Without Fear
+    </p>
 
-<footer>
-    CONFESSION REX<br><br>
-    © 2026 All Rights Reserved.
-</footer>
+  </main>
 
-</div>
+  <script>
+    const SERVICE_ID = "service_o991pks";
+    const TEMPLATE_ID = "template_1rzyhba";
+    const PUBLIC_KEY = "0y6LL9_UHAHZf19oG";
 
-<script>
+    emailjs.init({
+      publicKey: PUBLIC_KEY
+    });
 
-const confession = document.getElementById("confession");
-const count = document.getElementById("count");
-const form = document.getElementById("confessionForm");
-const message = document.getElementById("message");
-
-confession.addEventListener("input", function() {
-    count.textContent = confession.value.length + "/700";
-});
-
-form.addEventListener("submit", async function(e) {
-
-    e.preventDefault();
-
-    const body = confession.value.trim();
-    const category = document.getElementById("category").value;
-
-    if (body.length < 10) {
-        message.textContent = "Please write at least 10 characters.";
-        message.style.color = "#ff899b";
-        return;
-    }
-
+    const form = document.getElementById("confessionForm");
     const button = document.getElementById("submitBtn");
+    const status = document.getElementById("status");
 
-    button.disabled = true;
-    button.textContent = "SUBMITTING...";
+    form.addEventListener("submit", async function(event) {
+      event.preventDefault();
 
-    try {
+      const category = document.getElementById("category").value;
+      const body = document.getElementById("body").value.trim();
 
-        const response = await fetch("/api/confessions", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                body: body,
-                category: category
-            })
-        });
+      if (!category || !body) {
+        status.textContent = "Please complete all fields.";
+        status.style.color = "#ff7777";
+        return;
+      }
 
-        const result = await response.json();
+      button.disabled = true;
+      button.textContent = "Sending...";
+      status.textContent = "";
 
-        if (!response.ok) {
-            throw new Error(result.error || "Submission failed.");
-        }
+      try {
+        await emailjs.send(
+          SERVICE_ID,
+          TEMPLATE_ID,
+          {
+            category: category,
+            body: body
+          }
+        );
 
-        message.textContent = "Your confession has been submitted successfully!";
-        message.style.color = "#8be0ae";
-
+        status.textContent = "Your confession has been submitted successfully!";
+        status.style.color = "#70d69a";
         form.reset();
-        count.textContent = "0/700";
 
-    } catch(error) {
+      } catch (error) {
+        console.error("EmailJS error:", error);
+        status.textContent = "Submission failed. Please try again.";
+        status.style.color = "#ff7777";
 
-        message.textContent = error.message || "Something went wrong.";
-        message.style.color = "#ff899b";
-
-    } finally {
-
+      } finally {
         button.disabled = false;
-        button.textContent = "SUBMIT CONFESSION";
-
-    }
-
-});
-
-</script>
+        button.textContent = "Submit Confession";
+      }
+    });
+  </script>
 
 </body>
 </html>
